@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="A tiny surprise, made just for you.">
+    <meta name="theme-color" content="#F97AB6">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.7A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z' fill='%23F97AB6'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>R.B.storyy</title>
+</head>
+<body>
+
+<!-- Kuromi sticker (fallback SVG). Reused everywhere via <use>. -->
+<svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true"><defs>
+  <symbol id="kuromi" viewBox="0 0 120 120">
+    <!-- jester / devil ears -->
+    <path d="M30 52C10 30 14 6 32 4c14 4 20 26 20 44z" fill="#2D2D3A"/><path d="M34 46C24 32 25 18 32 15c6 4 10 17 11 29z" fill="#F97AB6"/>
+    <path d="M90 52c20-22 16-46-2-48-14 4-20 26-20 44z" fill="#2D2D3A"/><path d="M86 46c10-14 9-28 2-31-6 4-10 17-11 29z" fill="#F97AB6"/>
+    <ellipse cx="60" cy="68" rx="42" ry="40" fill="#2D2D3A"/>
+    <ellipse cx="60" cy="74" rx="31" ry="26" fill="#fff"/>
+    <!-- pastel-goth heart on hood -->
+    <path d="M60 52C49 42 47 33 55 31c3-1 5 2 5 5 0-3 2-6 5-5 8 2 6 11-5 21z" fill="#F97AB6"/>
+    <circle cx="49" cy="72" r="3.6" fill="#2D2D3A"/><circle cx="71" cy="72" r="3.6" fill="#2D2D3A"/>
+    <circle cx="42" cy="80" r="5" fill="#F97AB6" opacity=".5"/><circle cx="78" cy="80" r="5" fill="#F97AB6" opacity=".5"/>
+    <ellipse cx="60" cy="79" rx="4" ry="3" fill="#F97AB6"/>
+  </symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.7A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/></symbol>
+  <symbol id="arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<div id="hearts" aria-hidden="true"></div>
+<div id="stars" aria-hidden="true"></div>
+<div id="sparks" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<!-- ===== MUSIC =====
+     Our song lives in the music/ folder and lives up gently on unlock.
+     If the file is missing, a gentle Web Audio melody plays instead. -->
+<audio id="bgm" loop preload="auto" src="music/Three Man Down, ออม TELEx TELEXs - ข้างกัน (City) [feat. ออม TELEx TELEXs] (SPOTISAVER).mp3"></audio>
+<button id="mute" aria-label="Toggle music">
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#2D2D3A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>
+  </svg>
+</button>
+
+<!-- ===== STAGE 1: FINGERPRINT ===== -->
+<section class="screen active" id="s1">
+  <div class="stage-intro">
+    <div class="sticker big"><svg><use href="#kuromi"/></svg></div>
+    <div class="scanwrap">
+      <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="90" stroke="rgba(255,255,255,.45)"/>
+        <circle id="ringFill" cx="100" cy="100" r="90"/>
+      </svg>
+      <button id="scan" aria-label="Hold to scan">
+        <span class="beam" aria-hidden="true"></span>
+        <svg class="fp" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M32 8c-11 0-20 8-20 19v8M32 14c-8 0-14 6-14 13v10c0 6-2 9-4 12M32 20c-4 0-8 3-8 7v10c0 8-3 13-6 17M32 26c0 0 2 0 2 3v8c0 10-3 17-8 22M40 22c3 2 4 5 4 9v7c0 8-2 14-5 19M50 16c3 4 4 8 4 13v7c0 6-1 11-3 16"/>
+        </svg>
+      </button>
+    </div>
+    <p class="hint" id="s1hint">Tap &amp; hold to unlock your surprise...</p>
+  </div>
+</section>
+
+<!-- ===== STAGE 2: REWARD MESSAGE ===== -->
+<section class="screen" id="s2">
+  <div class="card">
+    <div class="sticker card-sticker"><svg><use href="#kuromi"/></svg></div>
+    <h2 id="typed" class="typed-msg" aria-live="polite"></h2>
+    <button class="btn is-hidden" id="toGallery">
+      <span>Open Your Reward</span>
+      <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-right"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- ===== STAGE 3: GALLERY ===== -->
+<section class="screen" id="s3">
+  <div class="gallery-head">
+    <span class="beat-head" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#F97AB6"><use href="#heart"/></svg></span>
+    <h2 class="gallery-title">Our Dating Memories</h2>
+    <span class="counter" id="counter" aria-live="polite">1 / 11</span>
+  </div>
+  <div class="track" id="track">
+    <div class="polaroid"><div class="photo"><svg class="ph"><use href="#heart"/></svg><img src="picture/IMG_4796.jpg" alt="Memory 1" onerror="this.remove()"></div><p>First Date in KMUTNB.</p></div>
+    <div class="polaroid"><div class="photo"><svg class="ph"><use href="#heart"/></svg><img src="picture/IMG_4797.jpg" alt="Memory 2" onerror="this.remove()"></div><p>Copy pose from cute girl.</p></div>
+    <div class="polaroid"><div class="photo"><svg class="ph"><use href="#heart"/></svg><img src="picture/IMG_4798.jpg" alt="Memory 3" onerror="this.remove()"></div><p>And this one too.</p></div>
+    <div class="polaroid"><div class="photo"><svg class="ph"><use href="#heart"/></svg><img src="picture/IMG_4799.jpg" alt="Memory 4" onerror="this.remove()"></div><p>Do not let others see this.</p></div>
+    <div class="polaroid"><div class="photo"><svg class="ph"><use href="#heart"/></svg><img src="picture/IMG_4800.jpg" alt="Memory 5" onerror="this.remove()"></div><p>I am the only one who sees this view.</p></div>
+    <div class="polaroid"><div class="photo"><svg class="ph"><use href="#heart"/></svg><img src="picture/IMG_4801.jpg" alt="Memory 6" onerror="this.remove()"></div><p>First dinner together.</p></div>
+    <div class="polaroid"><div class="photo"><svg class="ph"><use href="#heart"/></svg><img src="picture/IMG_4802.jpg" alt="Memory 7" onerror="this.remove()"></div><p>First photo together.</p></div>
+    <div class="polaroid"><div class="photo"><svg class="ph"><use href="#heart"/></svg><img src="picture/IMG_4803.jpg" alt="Memory 8" onerror="this.remove()"></div><p>The first day we hugged 22 Nov 2026.</p></div>
+    <div class="polaroid"><div class="photo"><svg class="ph"><use href="#heart"/></svg><img src="picture/IMG_4804.jpg" alt="Memory 9" onerror="this.remove()"></div><p>Our first kiss 28 Nov 2026.</p></div>
+    <div class="polaroid"><div class="photo"><svg class="ph"><use href="#heart"/></svg><img src="picture/IMG_4805.jpg" alt="Memory 10" onerror="this.remove()"></div><p>Our curry!!!</p></div>
+    <div class="polaroid"><div class="photo"><svg class="ph"><use href="#heart"/></svg><img src="picture/IMG_1826.jpg" alt="Memory 11" onerror="this.remove()"></div><p>Wear pink same color and maybe Fap Fap.</p></div>
+  </div>
+  <div class="gallery-controls">
+    <div class="nav">
+      <button id="prev" aria-label="Previous memory"><svg viewBox="0 0 24 24" width="18" height="18"><use href="#arrow-left"/></svg></button>
+      <button id="next" aria-label="Next memory"><svg viewBox="0 0 24 24" width="18" height="18"><use href="#arrow-right"/></svg></button>
+    </div>
+    <button class="btn" id="toQuestion">
+      <span>Continue</span>
+      <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-right"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- ===== STAGE 4: THE BIG QUESTION ===== -->
+<section class="screen" id="s4">
+  <div id="q1" class="card card-compact">
+    <p class="lead-q">If you don't mind... <span class="beat"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#heart"/></svg></span></p>
+  </div>
+  <div id="q2" class="card" style="display:none">
+    <div class="sticker card-sticker"><svg><use href="#kuromi"/></svg></div>
+    <p class="big-q">Would you be my girlfriend?</p>
+    <div class="row">
+      <button class="btn" id="yes">Yes</button>
+      <button class="btn btn-secondary" id="no">No</button>
+    </div>
+    <p id="bubble" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- ===== FINALE ===== -->
+<section class="screen" id="s5">
+  <div class="card">
+    <div class="sticker card-sticker"><svg><use href="#kuromi"/></svg></div>
+    <h1 class="finale-title">Yay!! Officially Yours!</h1>
+    <p class="finale-sub">You just made me the happiest person ever</p>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

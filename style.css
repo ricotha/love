@@ -1,0 +1,700 @@
+/* ===== THEME (colors unchanged) ===== */
+:root {
+  --pink: #F97AB6;
+  --blue: #64C5D7;
+  --ink: #2D2D3A;
+  --white: #fff;
+  --shadow-soft: 0 10px 30px rgba(45, 45, 58, .08);
+  --shadow-card: 0 4px 16px rgba(45, 45, 58, .07);
+  --shadow-sm: 0 2px 8px rgba(45, 45, 58, .06);
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --font-sans: "Nunito", ui-rounded, "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-serif: "Lora", Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--pink);
+  color: var(--white);
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: linear-gradient(160deg, var(--pink), var(--blue));
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* ===== SCREENS (one per stage) ===== */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: max(24px, env(safe-area-inset-top)) 22px max(24px, env(safe-area-inset-bottom));
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity .6s var(--ease-out), transform .6s var(--ease-out);
+  z-index: 2;
+}
+
+/* the screen you leave clears at once, so two cards never ghost into each other */
+.screen:not(.active) {
+  transition: none;
+}
+
+.screen.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+/* ===== COZY CARD ===== */
+.card {
+  background: rgba(255, 255, 255, .94);
+  border: 1px solid rgba(255, 255, 255, .55);
+  border-radius: 20px;
+  padding: 44px 34px;
+  width: min(90vw, 420px);
+  box-shadow: var(--shadow-soft);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.card-compact {
+  padding: 48px 34px;
+}
+
+h1, h2, .lead-q, .big-q {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: .97rem;
+  letter-spacing: .01em;
+  color: var(--white);
+  padding: 13px 26px;
+  border-radius: 14px;
+  background: var(--pink);
+  box-shadow: none;
+  transition: transform .25s var(--ease-out), opacity .4s var(--ease-out);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: scale(.98);
+}
+
+.btn-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.btn-secondary {
+  background: var(--white);
+  color: var(--ink);
+  border: 1px solid rgba(45, 45, 58, .12);
+  box-shadow: none;
+}
+
+.btn-secondary:hover {
+  box-shadow: none;
+}
+
+.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px);
+}
+
+/* ===== STAGE 1: FINGERPRINT ===== */
+.stage-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+}
+
+.scanwrap {
+  position: relative;
+  width: 176px;
+  height: 176px;
+  display: grid;
+  place-items: center;
+}
+
+#scan {
+  position: relative;
+  width: 152px;
+  height: 152px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .7);
+  cursor: pointer;
+  background: var(--white);
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  transition: transform .3s var(--ease-out);
+}
+
+#scan:active {
+  transform: scale(.98);
+}
+
+#scan svg.fp {
+  width: 70px;
+  height: 70px;
+  stroke: var(--pink);
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: .8;
+}
+
+#scan .beam {
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  height: 1px;
+  border-radius: 999px;
+  background: var(--blue);
+  opacity: .35;
+  top: 22%;
+  animation: beam 3.4s ease-in-out infinite alternate;
+}
+
+@keyframes beam {
+  to { top: 76%; }
+}
+
+.ring {
+  position: absolute;
+  width: 176px;
+  height: 176px;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.ring circle {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+#ringFill {
+  stroke: var(--white);
+  stroke-dasharray: 565;
+  stroke-dashoffset: 565;
+  transition: stroke-dashoffset .04s linear;
+}
+
+p.hint {
+  font-size: .92rem;
+  font-weight: 500;
+  color: var(--ink);
+  background: rgba(255, 255, 255, .8);
+  padding: 9px 20px;
+  border-radius: 999px;
+  letter-spacing: .01em;
+  box-shadow: none;
+}
+
+/* ===== MUTE BUTTON ===== */
+#mute {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  right: 16px;
+  z-index: 20;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(45, 45, 58, .08);
+  background: rgba(255, 255, 255, .9);
+  cursor: pointer;
+  box-shadow: none;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  transition: opacity .25s var(--ease-out);
+}
+
+#mute:hover {
+  opacity: .75;
+}
+
+/* ===== KUROMI STICKERS ===== */
+.sticker {
+  width: 84px;
+  height: 84px;
+  animation: bob 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.sticker svg, .sticker img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.big {
+  width: 104px;
+  height: 104px;
+}
+
+.card-sticker {
+  width: 84px;
+  height: 84px;
+  margin-bottom: 18px;
+}
+
+/* ===== STAGE 2: MESSAGE ===== */
+.typed-msg {
+  font-size: clamp(1.28rem, 4.4vw, 1.62rem);
+  line-height: 1.65;
+  min-height: 5.4em;
+  max-width: 26ch;
+  margin-bottom: 26px;
+  text-wrap: balance;
+}
+
+/* ===== STAGE 3: GALLERY ===== */
+#s3 {
+  gap: 10px;
+  padding-left: 0;
+  padding-right: 0;
+  /* keep the header clear of the floating mute button */
+  padding-top: max(66px, calc(24px + env(safe-area-inset-top)));
+}
+
+.gallery-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, .82);
+  padding: 9px 18px;
+  border-radius: 999px;
+  box-shadow: none;
+  margin: 0 16px;
+}
+
+.gallery-title {
+  font-size: clamp(1.04rem, 4vw, 1.24rem);
+  line-height: 1.2;
+}
+
+/* a small heart keeping time beside the title */
+.beat-head {
+  display: inline-flex;
+  align-items: center;
+  width: 17px;
+  height: 17px;
+  transform: translateY(-1.5px);   /* the drawn heart sits low inside its viewBox */
+}
+
+.beat-head svg {
+  display: block;
+  width: 17px;
+  height: 17px;
+  transform-origin: center;
+  animation: beat-head 1.9s ease-in-out infinite;
+}
+
+@keyframes beat-head {
+  0%, 100% { transform: scale(1); }
+  12% { transform: scale(1.22); }
+  24% { transform: scale(1); }
+  36% { transform: scale(1.14); }
+  50% { transform: scale(1); }
+}
+
+.counter {
+  font-size: .8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  opacity: .6;
+  padding-left: 12px;
+  border-left: 1px solid rgba(45, 45, 58, .12);
+}
+
+.track {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-snap-type: y mandatory;
+  overscroll-behavior-y: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+/* one photo per screen: each card is a full-height snap page */
+.polaroid {
+  flex: 0 0 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  --pw: min(88vw, 440px, 60vh);
+}
+
+.photo {
+  width: var(--pw);
+  aspect-ratio: 1;
+  box-sizing: border-box;
+  border: 10px solid var(--white);
+  border-radius: 16px 16px 4px 4px;
+  background: linear-gradient(140deg, #ffd3e8, #c9f0f7);
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.polaroid p {
+  width: var(--pw);
+  box-sizing: border-box;
+  margin-top: 0;
+  padding: 9px 16px 17px;
+  background: var(--white);
+  border-radius: 0 0 16px 16px;
+  box-shadow: var(--shadow-card);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: .95rem;
+  line-height: 1.45;
+  color: var(--ink);
+  opacity: .88;
+}
+
+/* a tiny drawn heart opens each caption, like a hand-written bullet */
+.polaroid p::before {
+  content: "";
+  display: inline-block;
+  width: .6em;
+  height: .6em;
+  margin-right: .42em;
+  vertical-align: -.02em;
+  background: var(--pink);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.7A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.7A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.gallery-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 0 16px;
+}
+
+.nav {
+  display: flex;
+  gap: 10px;
+}
+
+.nav button {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .6);
+  background: rgba(255, 255, 255, .85);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: none;
+  transition: opacity .25s var(--ease-out);
+}
+
+.nav button:hover {
+  opacity: .7;
+}
+
+.nav button:active {
+  transform: scale(.96);
+}
+
+/* arrows now move up / down through the photos */
+.nav button svg {
+  transform: rotate(90deg);
+}
+
+/* ===== STAGE 4: QUESTION ===== */
+.lead-q {
+  font-size: clamp(1.45rem, 5.6vw, 1.95rem);
+  line-height: 1.45;
+}
+
+.big-q {
+  font-size: clamp(1.6rem, 6vw, 2.1rem);
+  line-height: 1.4;
+  max-width: 18ch;
+  text-wrap: balance;
+}
+
+.beat {
+  display: inline-block;
+  vertical-align: -.07em;   /* em-based, so the heart keeps sitting on the text's middle at any size */
+  margin-left: 5px;
+}
+
+.beat svg {
+  display: block;
+  width: .9em;
+  height: .9em;
+  fill: var(--pink);
+  transform-origin: center;
+  animation: beat 2.4s ease-in-out infinite;
+}
+
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 26px;
+  min-height: 62px;
+  flex-wrap: wrap;
+}
+
+#yes {
+  min-width: 108px;
+}
+
+#no {
+  min-width: 108px;
+  transition: left .35s var(--ease-out), top .35s var(--ease-out), transform .25s var(--ease-out);
+  z-index: 30;
+}
+
+#bubble {
+  margin-top: 16px;
+  min-height: 1.4em;
+  font-weight: 500;
+  color: var(--ink);
+  opacity: .7;
+  font-size: .93rem;
+}
+
+/* ===== STAGE 5: FINALE ===== */
+.finale-title {
+  font-size: clamp(1.6rem, 5.6vw, 2.1rem);
+  line-height: 1.35;
+}
+
+.finale-sub {
+  margin-top: 12px;
+  font-weight: 500;
+  font-size: .96rem;
+  line-height: 1.6;
+  color: var(--ink);
+  opacity: .72;
+  max-width: 26ch;
+}
+
+.ph {
+  width: 40px;
+  height: 40px;
+  fill: var(--white);
+  opacity: .75;
+}
+
+/* ===== LITTLE DELIGHTS ===== */
+/* the scan ring breathes while you hold, then blooms open */
+.ring {
+  transition: transform .55s var(--ease-out), opacity .45s var(--ease-out);
+}
+
+.scanwrap.scanning .ring {
+  animation: ringBreath 1.9s ease-in-out infinite;
+}
+
+@keyframes ringBreath {
+  50% { transform: rotate(-90deg) scale(1.045); }
+}
+
+.scanwrap.done .ring {
+  transform: rotate(-90deg) scale(1.16);
+  opacity: 0;
+}
+
+#scan svg.fp {
+  transition: opacity .3s var(--ease-out);
+}
+
+.scanwrap.scanning #scan svg.fp {
+  opacity: 1;
+}
+
+/* a blinking pen-tip while the message writes itself */
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.02em;
+  margin-left: 5px;
+  border-radius: 2px;
+  background: var(--pink);
+  vertical-align: -.14em;
+  animation: caret 1.05s steps(1) infinite;
+}
+
+@keyframes caret {
+  50% { opacity: 0; }
+}
+
+/* hearts that fly out of a tap and fade */
+.burst {
+  position: absolute;
+  line-height: 0;
+  animation: burst 1s var(--ease-out) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes burst {
+  0% { transform: translate(-50%, -50%) scale(.5); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.3); opacity: 0; }
+}
+
+/* ===== FX LAYERS ===== */
+#hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* tap sparks sit above the cards, below the confetti */
+#sparks {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  overflow: hidden;
+}
+
+/* twinkling stars drift over the gallery, so they are impossible to miss */
+#stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 25;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  animation: twinkle ease-in-out forwards;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0; transform: translateY(10px) scale(.3) rotate(0deg); }
+  22% { opacity: 1; }
+  60% { opacity: .9; }
+  100% { opacity: 0; transform: translateY(-34px) scale(1.15) rotate(45deg); }
+}
+
+.fh {
+  position: absolute;
+  bottom: -36px;
+  animation: rise linear forwards;
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-112vh) rotate(10deg);
+    opacity: 0;
+  }
+}
+
+#confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
